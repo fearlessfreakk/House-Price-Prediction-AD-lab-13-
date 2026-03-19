@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Estimation AI</title>
+    <!-- Use a modern, beautiful Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background orbs to provide dynamic, rich aesthetic -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <main class="container">
+        <!-- Hero Header -->
+        <header>
+            <div class="logo-icon">✨</div>
+            <h1>House Price <span>AI Predictor</span></h1>
+            <p>Enter property details below to instantly receive a machine learning powered price estimation.</p>
+        </header>
+        
+        <!-- Main Form inside a Glassmorphism Panel -->
+        <form id="prediction-form" class="glass-panel">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="GrLivArea">Living Area (sq ft)</label>
+                    <input type="number" id="GrLivArea" name="GrLivArea" min="100" max="25000" step="1" required placeholder="e.g. 1500" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="BedroomAbvGr">Bedrooms</label>
+                    <input type="number" id="BedroomAbvGr" name="BedroomAbvGr" min="0" max="25" step="1" required placeholder="e.g. 3" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="FullBath">Full Bathrooms</label>
+                    <input type="number" id="FullBath" name="FullBath" min="0" max="15" step="1" required placeholder="e.g. 2" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="YearBuilt">Year Built</label>
+                    <input type="number" id="YearBuilt" name="YearBuilt" min="1700" max="2030" step="1" required placeholder="e.g. 2005" autocomplete="off">
+                </div>
+            </div>
+            
+            <button type="submit" id="submit-btn">
+                <span>Predict Price</span>
+                <div class="loader" id="btn-loader"></div>
+            </button>
+        </form>
+
+        <!-- Hidden Result Container -->
+        <div id="result-container" class="glass-panel hidden">
+            <h2>Estimated Property Value</h2>
+            <div id="price-result">$0</div>
+            <p class="disclaimer">Based on the Linear Regression ML model using test data.</p>
+            <button type="button" id="reset-btn" class="sm-btn">Calculate Another</button>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
